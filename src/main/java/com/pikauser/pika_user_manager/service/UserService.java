@@ -31,6 +31,12 @@ public class UserService {
         return null;
     }
 
+    public List<String> getAllCompanyAdmins(String companyName){
+        List<User> users = userRepository.findByrealCompany(companyName);
+        List<User> filtered = users.stream().filter(user -> user.getRole().equalsIgnoreCase("ADMIN") && !user.getIsDeleted()).toList();
+        return filtered.stream().map(User::getUsername).toList();
+    }
+
     public boolean userExists(String username) {
         return userRepository.findByUsername(username) != null;
     }

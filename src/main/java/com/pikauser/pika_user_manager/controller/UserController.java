@@ -123,6 +123,15 @@ public class UserController {
         );
     }
 
+    @GetMapping("/getAllCompanyAdmins/{companyName}")
+    public ResponseEntity<Response> getAllCompanyAdmins(@PathVariable String companyName){
+        List<String> admins = userService.getAllCompanyAdmins(companyName);
+        return new ResponseEntity<>(
+                new Response(admins, "Company admins retrieved successfully", HttpStatus.OK),
+                HttpStatus.OK
+        );
+    }
+
     public static class LoginResponse {
         public String token;
         public UserDto user;

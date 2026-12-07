@@ -11,5 +11,4 @@ public interface UserRepository extends JpaRepository<User, String> {
     User findByUsername(String username);
     List<User> findByrealCompany(String realCompany);
     User findByUsernameAndIsDeleted(String username, Boolean deleted);
-
 }
